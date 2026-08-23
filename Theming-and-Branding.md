@@ -13,10 +13,29 @@ From the floating theme customiser (a settings window) each user can adjust:
 - **Animated backgrounds** and frosted-glass effects, with per-animation toggles
   so you can dial motion up or down (handy on low-power hardware or for reduced
   motion).
-- **Floating windows** for settings panels.
+- **Floating windows** for settings panels. Turn this off and panels become
+  plain full-screen menus over a dimmed page, with a title and a close button
+  and no taskbar - the same thing phones always get, since a desktop window
+  metaphor with the dragging removed is nobody's idea of a good time.
 
 Saved themes are stored per account on the server (not just in the browser), so
 they follow you across devices and survive sign-out.
+
+### Readability
+
+Whatever accent you pick, the text drawn in it stays readable. Taskrr keeps two
+versions of your accent: the colour itself, used wherever it is painted as a
+block (buttons, the progress bar, the selected day), and a version nudged just
+far enough to clear the WCAG AA contrast threshold, used wherever the accent is
+drawn as *text* - the selected sidebar item, mostly.
+
+That means a very pale or very dark accent still gives you legible text without
+Taskrr quietly changing the colour you chose. If your accent is already readable
+- most are - the two are the same colour and nothing is adjusted at all.
+
+The same treatment applies to secondary text and to the staleness labels on
+cards, which is why an overdue date on a light theme keeps its red without
+becoming a pale smear.
 
 ### Task colours
 
@@ -51,6 +70,19 @@ When **theme sharing** is enabled, a **Share** button publishes a saved theme to
 all users, where it appears in a Shared themes group and can be applied like a
 preset. Admins can unshare. An additional toggle lets non-admin users share
 themes too, not just admins.
+
+## Login page layout (admin)
+
+Under **Admin -> Branding**, the sign-in page has three layouts:
+
+- **Centred card** - the default, and what Taskrr has always looked like.
+- **Panel on the left** / **Panel on the right** - the form sits in a
+  full-height panel down one side and the animated background gets the rest.
+  Worth it if you've picked a background you actually want to see, since a small
+  centred card hides most of it.
+
+Phones get the same full-width form whichever you choose; there is no room for a
+split and nothing to show beside it.
 
 ## Branding (admin)
 

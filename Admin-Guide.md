@@ -11,7 +11,10 @@ topics have their own dedicated pages.
   admins.
 - **Merge** two accounts into one (optionally moving data), useful when migrating
   someone onto SSO.
-- In [lite mode](Users-and-Authentication) the Users section is hidden.
+- In [lite mode](Users-and-Authentication) the whole multi-user surface is
+  hidden, not just the user list: registration, other accounts, pending
+  approvals, account merging, task sharing, theme sharing and the site default
+  theme all go. With one account none of them have anything to act on.
 
 ## Registration and approvals
 
@@ -35,6 +38,18 @@ linking, and OIDC-only mode. Full details and provider notes are in
 The **Task sharing** gate (`tasks_shareable`) turns the whole shared-tasks
 feature on or off for the instance. While off, the share UI is hidden and the
 server refuses new shares. See [Shared Tasks](Shared-Tasks).
+
+## API tokens
+
+The **Let users create API tokens** gate (`api_tokens`, on by default) controls
+whether users can mint bearer tokens for automation. A token reaches only tasks,
+completions, activity and that user's own export - never the admin area,
+password changes or account deletion, which all require a real sign-in.
+
+Turning the gate off stops *new* tokens being created. Tokens that already exist
+keep working until their owner revokes them, so flipping the switch never
+silently breaks an automation someone has already set up. See
+[API Reference](API-Reference#api-tokens).
 
 ## Themes (instance-wide)
 
@@ -64,7 +79,7 @@ Useful after a password change or to revoke a lost device.
 ## Live logs
 
 A live tail of the server and access logs is available in the admin area, and can
-be **popped out** as a floating window so you can watch it while changing
+be **popped out** into its own panel so you can watch it while changing
 settings. Webhook URLs are stripped from reminder failure messages here.
 
 ## Backups and restore
